@@ -11,13 +11,9 @@ import {
   Paper,
   InputAdornment,
   IconButton,
-  FormControl,
-  InputLabel,
-  Select,
-  MenuItem,
   Alert,
-  Chip,
   Divider,
+  Chip,
 } from '@mui/material';
 import SchoolIcon from '@mui/icons-material/School';
 import EmailIcon from '@mui/icons-material/Email';
@@ -26,83 +22,67 @@ import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import LoginIcon from '@mui/icons-material/Login';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import PersonIcon from '@mui/icons-material/Person';
 
-type Role = 'school' | 'scde' | 'cde' | 'hq' | 'admin';
-
-const roleConfig: Record<Role, { label: string; dashboard: string; color: string }> = {
-  school: { label: 'School (Head of Institution)', dashboard: '/dashboard/school', color: '#1a3a5c' },
-  scde: { label: 'Sub-County Director (SCDE)', dashboard: '/dashboard/scde', color: '#2e7d32' },
-  cde: { label: 'County Director (CDE)', dashboard: '/dashboard/cde', color: '#c8a84b' },
-  hq: { label: 'PCU / HQ (KPEEL & SEEQIP)', dashboard: '/dashboard/hq', color: '#0288d1' },
-  admin: { label: 'System Administrator', dashboard: '/dashboard/admin', color: '#d32f2f' },
-};
-
-// Demo credentials for each role
-const demoCredentials: Record<Role, { email: string; password: string }> = {
-  school: { email: 'school@demo.ke', password: 'school123' },
-  scde: { email: 'scde@demo.ke', password: 'scde123' },
-  cde: { email: 'cde@demo.ke', password: 'cde123' },
-  hq: { email: 'hq@demo.ke', password: 'hq123' },
-  admin: { email: 'admin@demo.ke', password: 'admin123' },
+// Simulated user database — in production this lives in the backend.
+// The role is resolved server-side; the client only sends email + password.
+const userDatabase: Record<string, { password: string; dashboard: string; role: string }> = {
+  'school@demo.ke':  { password: 'school123', dashboard: '/dashboard/school', role: 'Head of Institution' },
+  'scde@demo.ke':    { password: 'scde123',   dashboard: '/dashboard/scde',   role: 'Sub-County Director' },
+  'cde@demo.ke':     { password: 'cde123',    dashboard: '/dashboard/cde',    role: 'County Director' },
+  'hq@demo.ke':      { password: 'hq123',     dashboard: '/dashboard/hq',     role: 'PCU / HQ Officer' },
+  'admin@demo.ke':   { password: 'admin123',  dashboard: '/dashboard/admin',  role: 'System Administrator' },
 };
 
 export default function LoginPage() {
   const router = useRouter();
-  const [role, setRole] = useState<Role>('school');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleDemoFill = () => {
-    setEmail(demoCredentials[role].email);
-    setPassword(demoCredentials[role].password);
-    setError('');
-  };
-
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
 
-    // Simulate network delay
-    await new Promise((r) => setTimeout(r, 800));
+    // Simulate network / backend auth delay
+    await new Promise((r) => setTimeout(r, 700));
 
-    const creds = demoCredentials[role];
-    if (email === creds.email && password === creds.password) {
-      router.push(roleConfig[role].dashboard);
+    const user = userDatabase[email.toLowerCase().trim()];
+
+    if (user && user.password === password) {
+      // Role resolved automatically — redirect to the correct dashboard
+      router.push(user.dashboard);
     } else {
-      setError('Invalid email or password. Use the demo credentials for this role.');
+      setError('Invalid email or password. Please check your credentials and try again.');
       setLoading(false);
     }
   };
-
-  const currentRole = roleConfig[role];
 
   return (
     <Box
       sx={{
         minHeight: '100vh',
-        background: 'linear-gradient(135deg, #0d1f33 0%, #1a3a5c 60%, #2e5f8a 100%)',
+        background: 'linear-gradient(150deg, #0d2a3f 0%, #1a5f8a 50%, #3FA8E0 100%)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         p: 2,
         position: 'relative',
+        overflow: 'hidden',
       }}
     >
-      {/* Background decoration */}
+      {/* Decorative blobs */}
       <Box
         sx={{
           position: 'absolute',
-          top: -100,
-          right: -100,
+          top: -120,
+          right: -120,
           width: 500,
           height: 500,
           borderRadius: '50%',
-          bgcolor: 'rgba(200,168,75,0.06)',
+          bgcolor: 'rgba(63,168,224,0.1)',
           pointerEvents: 'none',
         }}
       />
@@ -119,8 +99,8 @@ export default function LoginPage() {
         }}
       />
 
-      <Container maxWidth="sm" sx={{ position: 'relative', zIndex: 1 }}>
-        {/* Back to home */}
+      <Container maxWidth="xs" sx={{ position: 'relative', zIndex: 1 }}>
+        {/* Back link */}
         <Button
           component={Link}
           href="/"
@@ -135,86 +115,60 @@ export default function LoginPage() {
           sx={{
             borderRadius: 4,
             overflow: 'hidden',
-            boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.45)',
           }}
         >
-          {/* Card header */}
+          {/* Card header band */}
           <Box
             sx={{
-              bgcolor: currentRole.color,
+              bgcolor: '#1a5f8a',
               px: 4,
               py: 3,
               display: 'flex',
               alignItems: 'center',
               gap: 2,
-              transition: 'background-color 0.3s',
             }}
           >
             <Box
               sx={{
-                width: 48,
-                height: 48,
-                bgcolor: 'rgba(255,255,255,0.15)',
+                width: 46,
+                height: 46,
+                bgcolor: '#3FA8E0',
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              <SchoolIcon sx={{ color: 'white', fontSize: 26 }} />
+              <SchoolIcon sx={{ color: 'white', fontSize: 24 }} />
             </Box>
             <Box>
-              <Typography variant="h5" sx={{ color: 'white', fontWeight: 700, lineHeight: 1.2 }}>
+              <Typography variant="h6" sx={{ color: 'white', fontWeight: 700, lineHeight: 1.2 }}>
                 SIP Digital System
               </Typography>
-              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.8)' }}>
+              <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.75)' }}>
                 Ministry of Education, Kenya
               </Typography>
             </Box>
           </Box>
 
+          {/* Form body */}
           <Box sx={{ px: { xs: 3, sm: 4 }, py: 4 }}>
             <Typography variant="h5" sx={{ fontWeight: 700, mb: 0.5, color: 'text.primary' }}>
               Welcome Back
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
-              Sign in to access your dashboard
+              Enter your credentials to access your dashboard
             </Typography>
 
             {error && (
-              <Alert severity="error" sx={{ mb: 3 }}>
+              <Alert severity="error" sx={{ mb: 3, borderRadius: 2 }}>
                 {error}
               </Alert>
             )}
 
             <form onSubmit={handleLogin}>
-              {/* Role Selector */}
-              <FormControl fullWidth sx={{ mb: 3 }}>
-                <InputLabel id="role-label">Select Your Role</InputLabel>
-                <Select
-                  labelId="role-label"
-                  value={role}
-                  label="Select Your Role"
-                  onChange={(e) => {
-                    setRole(e.target.value as Role);
-                    setEmail('');
-                    setPassword('');
-                    setError('');
-                  }}
-                  startAdornment={
-                    <InputAdornment position="start">
-                      <PersonIcon sx={{ color: currentRole.color, fontSize: 20 }} />
-                    </InputAdornment>
-                  }
-                >
-                  {(Object.entries(roleConfig) as [Role, typeof roleConfig[Role]][]).map(([key, val]) => (
-                    <MenuItem key={key} value={key}>
-                      {val.label}
-                    </MenuItem>
-                  ))}
-                </Select>
-              </FormControl>
-
               {/* Email */}
               <TextField
                 fullWidth
@@ -223,6 +177,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
+                autoComplete="email"
                 sx={{ mb: 2.5 }}
                 slotProps={{
                   input: {
@@ -243,6 +198,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                autoComplete="current-password"
                 sx={{ mb: 1 }}
                 slotProps={{
                   input: {
@@ -253,7 +209,12 @@ export default function LoginPage() {
                     ),
                     endAdornment: (
                       <InputAdornment position="end">
-                        <IconButton onClick={() => setShowPassword(!showPassword)} edge="end" size="small">
+                        <IconButton
+                          onClick={() => setShowPassword(!showPassword)}
+                          edge="end"
+                          size="small"
+                          aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        >
                           {showPassword ? <VisibilityOffIcon /> : <VisibilityIcon />}
                         </IconButton>
                       </InputAdornment>
@@ -262,10 +223,15 @@ export default function LoginPage() {
                 }}
               />
 
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 3 }}>
+              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 3, mt: 0.5 }}>
                 <Typography
                   variant="caption"
-                  sx={{ color: 'primary.main', cursor: 'pointer', fontWeight: 600, '&:hover': { textDecoration: 'underline' } }}
+                  sx={{
+                    color: '#3FA8E0',
+                    cursor: 'pointer',
+                    fontWeight: 600,
+                    '&:hover': { textDecoration: 'underline' },
+                  }}
                 >
                   Forgot password?
                 </Typography>
@@ -279,25 +245,26 @@ export default function LoginPage() {
                 disabled={loading}
                 startIcon={<LoginIcon />}
                 sx={{
-                  bgcolor: currentRole.color,
-                  '&:hover': { bgcolor: currentRole.color, filter: 'brightness(0.9)' },
+                  bgcolor: '#3FA8E0',
+                  '&:hover': { bgcolor: '#72bfe8' },
+                  '&:disabled': { bgcolor: 'grey.300' },
                   fontWeight: 700,
                   py: 1.5,
                   fontSize: '1rem',
-                  mb: 2,
-                  transition: 'background-color 0.3s',
+                  boxShadow: '0 4px 16px rgba(63,168,224,0.4)',
                 }}
               >
-                {loading ? 'Signing in...' : 'Sign In'}
+                {loading ? 'Signing in…' : 'Sign In'}
               </Button>
             </form>
 
-            <Divider sx={{ my: 2 }}>
+            <Divider sx={{ my: 3 }}>
               <Typography variant="caption" color="text.disabled">
-                Demo Credentials
+                Demo accounts
               </Typography>
             </Divider>
 
+            {/* Demo hint — read-only, no role selection */}
             <Box
               sx={{
                 bgcolor: 'grey.50',
@@ -307,34 +274,53 @@ export default function LoginPage() {
                 p: 2,
               }}
             >
-              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-                Use demo credentials for the selected role:
+              <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5, fontWeight: 600 }}>
+                Try a demo account (email → password):
               </Typography>
-              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 1.5 }}>
-                <Chip
-                  label={`Email: ${demoCredentials[role].email}`}
-                  size="small"
-                  sx={{ bgcolor: 'white', fontSize: '0.75rem', fontFamily: 'monospace' }}
-                />
-                <Chip
-                  label={`Password: ${demoCredentials[role].password}`}
-                  size="small"
-                  sx={{ bgcolor: 'white', fontSize: '0.75rem', fontFamily: 'monospace' }}
-                />
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+                {Object.entries(userDatabase).map(([email, { role }]) => (
+                  <Box
+                    key={email}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 1,
+                      cursor: 'pointer',
+                      borderRadius: 1.5,
+                      px: 1.5,
+                      py: 0.75,
+                      transition: 'background 0.15s',
+                      '&:hover': { bgcolor: 'rgba(63,168,224,0.08)' },
+                    }}
+                    onClick={() => {
+                      setEmail(email);
+                      setPassword(userDatabase[email].password);
+                      setError('');
+                    }}
+                  >
+                    <Typography variant="caption" sx={{ fontFamily: 'monospace', color: 'text.primary', fontWeight: 600 }}>
+                      {email}
+                    </Typography>
+                    <Chip
+                      label={role}
+                      size="small"
+                      sx={{ fontSize: '0.68rem', height: 20, bgcolor: 'rgba(63,168,224,0.12)', color: '#1a5f8a', fontWeight: 600 }}
+                    />
+                  </Box>
+                ))}
               </Box>
-              <Button
-                size="small"
-                variant="outlined"
-                onClick={handleDemoFill}
-                sx={{ fontSize: '0.78rem', borderColor: currentRole.color, color: currentRole.color }}
-              >
-                Auto-fill Demo Credentials
-              </Button>
+              <Typography variant="caption" color="text.disabled" sx={{ display: 'block', mt: 1.5 }}>
+                Click any row to auto-fill credentials.
+              </Typography>
             </Box>
           </Box>
         </Paper>
 
-        <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.4)', display: 'block', textAlign: 'center', mt: 3 }}>
+        <Typography
+          variant="caption"
+          sx={{ color: 'rgba(255,255,255,0.35)', display: 'block', textAlign: 'center', mt: 3 }}
+        >
           Unauthorized access is subject to disciplinary and legal action.
         </Typography>
       </Container>

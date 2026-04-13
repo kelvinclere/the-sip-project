@@ -135,7 +135,7 @@ export default function HQDashboard() {
             value="1,284"
             subtitle="Across 47 counties"
             icon={<SchoolIcon />}
-            color="#1a3a5c"
+            color="#3FA8E0"
             trend={{ value: '+8%', positive: true }}
           />
         </Grid>

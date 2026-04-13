@@ -35,7 +35,7 @@ const roles = [
   {
     icon: <SchoolIcon />,
     title: 'Head of Institution (HoI)',
-    color: '#1a3a5c',
+    color: '#3FA8E0',
     responsibilities: [
       'Prepare the School Improvement Plan in the digital system',
       'Ensure accuracy and completeness of submitted information',
@@ -48,7 +48,7 @@ const roles = [
   {
     icon: <PeopleIcon />,
     title: 'Board of Management (BOM)',
-    color: '#2e5f8a',
+    color: '#1a7ab8',
     responsibilities: [
       'Review the SIP prepared by the school',
       'Ensure proposed activities align with school priorities',
@@ -70,7 +70,7 @@ const roles = [
   {
     icon: <GavelIcon />,
     title: 'County Director (CDE)',
-    color: '#c8a84b',
+    color: '#0288d1',
     responsibilities: [
       'Review SIPs approved by SCDE',
       'Validate the approval process',
@@ -154,7 +154,7 @@ export default function AboutPage() {
       {/* Hero */}
       <Box
         sx={{
-          background: 'linear-gradient(135deg, #0d1f33 0%, #1a3a5c 100%)',
+          background: 'linear-gradient(150deg, #0d2a3f 0%, #1a5f8a 50%, #3FA8E0 100%)',
           pt: { xs: 14, md: 18 },
           pb: { xs: 8, md: 12 },
         }}
@@ -360,7 +360,7 @@ export default function AboutPage() {
       </Container>
 
       {/* Controls Section */}
-      <Box sx={{ bgcolor: 'primary.main', py: { xs: 8, md: 10 } }}>
+      <Box sx={{ bgcolor: '#0d2a3f', py: { xs: 8, md: 10 } }}>
         <Container maxWidth="lg">
           <Box sx={{ textAlign: 'center', mb: 6 }}>
             <Typography variant="h3" sx={{ color: 'white', fontWeight: 700, mb: 2 }}>
@@ -399,7 +399,7 @@ export default function AboutPage() {
                     p: 3,
                   }}
                 >
-                  <Typography variant="h6" sx={{ color: 'secondary.light', fontWeight: 700, mb: 2 }}>
+                  <Typography variant="h6" sx={{ color: '#3FA8E0', fontWeight: 700, mb: 2 }}>
                     {section.title}
                   </Typography>
                   {section.items.map((item) => (
@@ -438,7 +438,7 @@ export default function AboutPage() {
       </Container>
 
       {/* Footer */}
-      <Box sx={{ bgcolor: 'primary.dark', py: 3 }}>
+      <Box sx={{ bgcolor: '#0d2a3f', py: 3 }}>
         <Container maxWidth="lg">
           <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)', mb: 2 }} />
           <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.4)', display: 'block', textAlign: 'center' }}>

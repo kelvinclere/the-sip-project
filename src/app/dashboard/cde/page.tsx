@@ -51,7 +51,7 @@ const navItems = [
 const userInfo = {
   name: 'Dr. Peter Mwangi',
   role: 'County Director (CDE)',
-  roleColor: '#c8a84b',
+  roleColor: '#1a7ab8',
   email: 'cde@demo.ke',
   initials: 'PM',
 };
@@ -93,7 +93,7 @@ export default function CDEDashboard() {
             value="7"
             subtitle="SCDE-approved SIPs"
             icon={<InboxIcon />}
-            color="#c8a84b"
+            color="#1a7ab8"
             trend={{ value: '+3 this week', positive: false }}
           />
         </Grid>
@@ -113,7 +113,7 @@ export default function CDEDashboard() {
             value="5"
             subtitle="Under Nairobi County"
             icon={<MapIcon />}
-            color="#1a3a5c"
+            color="#3FA8E0"
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>

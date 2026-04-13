@@ -74,7 +74,7 @@ export default function DashboardLayout({ children, navItems, userInfo }: Dashbo
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: 'primary.main',
+        bgcolor: 'primary.dark',
         overflow: 'hidden',
       }}
     >
@@ -87,7 +87,7 @@ export default function DashboardLayout({ children, navItems, userInfo }: Dashbo
           px: collapsed ? 1.5 : 2.5,
           py: 2,
           minHeight: 64,
-          bgcolor: 'primary.dark',
+          bgcolor: 'rgba(0,0,0,0.2)',
           justifyContent: collapsed ? 'center' : 'flex-start',
         }}
       >
@@ -95,7 +95,7 @@ export default function DashboardLayout({ children, navItems, userInfo }: Dashbo
           sx={{
             width: 36,
             height: 36,
-            bgcolor: 'secondary.main',
+            bgcolor: 'primary.main',
             borderRadius: '50%',
             display: 'flex',
             alignItems: 'center',

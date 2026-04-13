@@ -50,7 +50,7 @@ const navItems = [
 const userInfo = {
   name: 'John Kamau',
   role: 'Head of Institution',
-  roleColor: '#1a3a5c',
+  roleColor: '#3FA8E0',
   email: 'school@demo.ke',
   initials: 'JK',
 };
@@ -132,7 +132,7 @@ export default function SchoolDashboard() {
             value="3"
             subtitle="All years"
             icon={<DescriptionIcon />}
-            color="#1a3a5c"
+            color="#3FA8E0"
             trend={{ value: '1 new this year', positive: true }}
           />
         </Grid>
@@ -142,7 +142,7 @@ export default function SchoolDashboard() {
             value="CDE Validated"
             subtitle="SIP-2025-011"
             icon={<CheckCircleIcon />}
-            color="#c8a84b"
+            color="#1a7ab8"
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
@@ -281,9 +281,9 @@ export default function SchoolDashboard() {
               <Typography variant="h6" sx={{ fontWeight: 700, mb: 2 }}>Quick Actions</Typography>
               <List disablePadding>
                 {[
-                  { label: 'Start New SIP', icon: <AddIcon />, color: '#1a3a5c' },
+                  { label: 'Start New SIP', icon: <AddIcon />, color: '#3FA8E0' },
                   { label: 'Upload Document', icon: <UploadFileIcon />, color: '#2e7d32' },
-                  { label: 'Submit Report', icon: <AssessmentIcon />, color: '#c8a84b' },
+                  { label: 'Submit Report', icon: <AssessmentIcon />, color: '#1a7ab8' },
                 ].map((action) => (
                   <ListItem key={action.label} disablePadding sx={{ mb: 1 }}>
                     <Button

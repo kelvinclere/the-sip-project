@@ -72,9 +72,9 @@ const userInfo = {
 
 type Role = 'School' | 'SCDE' | 'CDE' | 'HQ' | 'Admin';
 const roleColors: Record<Role, string> = {
-  School: '#1a3a5c',
+  School: '#3FA8E0',
   SCDE: '#2e7d32',
-  CDE: '#c8a84b',
+  CDE: '#1a7ab8',
   HQ: '#0288d1',
   Admin: '#d32f2f',
 };

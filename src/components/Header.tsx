@@ -49,7 +49,7 @@ export default function Header() {
           position="fixed"
           elevation={0}
           sx={{
-            bgcolor: 'primary.main',
+            bgcolor: 'primary.dark',
             borderBottom: '1px solid rgba(255,255,255,0.12)',
             backdropFilter: 'blur(8px)',
           }}
@@ -61,7 +61,7 @@ export default function Header() {
                 sx={{
                   width: 40,
                   height: 40,
-                  bgcolor: 'secondary.main',
+                  bgcolor: 'primary.main',
                   borderRadius: '50%',
                   display: 'flex',
                   alignItems: 'center',
@@ -78,7 +78,7 @@ export default function Header() {
                 >
                   SIP Digital System
                 </Typography>
-                <Typography variant="caption" sx={{ color: 'secondary.light', lineHeight: 1 }}>
+                <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.75)', lineHeight: 1 }}>
                   Ministry of Education
                 </Typography>
               </Box>
@@ -110,8 +110,8 @@ export default function Header() {
                   startIcon={<LoginIcon />}
                   sx={{
                     ml: 1,
-                    bgcolor: 'secondary.main',
-                    '&:hover': { bgcolor: 'secondary.dark' },
+                    bgcolor: 'primary.main',
+                    '&:hover': { bgcolor: 'primary.light' },
                     fontWeight: 600,
                     px: 3,
                   }}
@@ -137,7 +137,7 @@ export default function Header() {
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         slotProps={{
-          paper: { sx: { width: 260, bgcolor: 'primary.main' } },
+          paper: { sx: { width: 260, bgcolor: 'primary.dark' } },
         }}
       >
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', p: 1 }}>
@@ -169,7 +169,7 @@ export default function Header() {
               fullWidth
               startIcon={<LoginIcon />}
               onClick={() => setDrawerOpen(false)}
-              sx={{ bgcolor: 'secondary.main', '&:hover': { bgcolor: 'secondary.dark' }, fontWeight: 600 }}
+              sx={{ bgcolor: 'primary.main', '&:hover': { bgcolor: 'primary.light' }, fontWeight: 600 }}
             >
               Login
             </Button>

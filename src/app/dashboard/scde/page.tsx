@@ -123,7 +123,7 @@ export default function SCDEDashboard() {
             value="48"
             subtitle="Under sub-county"
             icon={<SchoolIcon />}
-            color="#1a3a5c"
+            color="#3FA8E0"
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
