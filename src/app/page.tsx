@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Box,
   Container,
@@ -29,199 +30,247 @@ export default function HomePage() {
     <Box sx={{ bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <Header />
 
-      {/* Hero — fills the viewport */}
+      {/* Hero */}
       <Box
         sx={{
           flex: 1,
-          background: 'linear-gradient(150deg, #0d2a3f 0%, #1a5f8a 45%, #3FA8E0 100%)',
+          background: 'linear-gradient(150deg, #0d2a3f 0%, #1a5f8a 55%, #3FA8E0 100%)',
           display: 'flex',
           alignItems: 'center',
-          pt: { xs: 10, md: 12 },
-          pb: { xs: 8, md: 10 },
+          pt: { xs: 12, md: 10 },
+          pb: { xs: 8, md: 0 },
           position: 'relative',
           overflow: 'hidden',
-          minHeight: 'calc(100vh - 120px)',
+          minHeight: 'calc(100vh - 72px)',
         }}
       >
-        {/* Decorative circles */}
+        {/* Subtle background glow */}
         <Box
           sx={{
             position: 'absolute',
-            top: -120,
-            right: -120,
-            width: 500,
-            height: 500,
+            top: -160,
+            right: -160,
+            width: 560,
+            height: 560,
             borderRadius: '50%',
-            bgcolor: 'rgba(63,168,224,0.12)',
+            bgcolor: 'rgba(63,168,224,0.1)',
             pointerEvents: 'none',
           }}
         />
         <Box
           sx={{
             position: 'absolute',
-            bottom: -80,
-            left: -80,
-            width: 360,
-            height: 360,
-            borderRadius: '50%',
-            bgcolor: 'rgba(255,255,255,0.05)',
-            pointerEvents: 'none',
-          }}
-        />
-        <Box
-          sx={{
-            position: 'absolute',
-            top: '30%',
-            right: '8%',
-            width: 200,
-            height: 200,
+            bottom: -100,
+            left: -100,
+            width: 400,
+            height: 400,
             borderRadius: '50%',
             bgcolor: 'rgba(255,255,255,0.04)',
             pointerEvents: 'none',
           }}
         />
 
-        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-          {/* Badge */}
-          <Box sx={{ display: 'flex', justifyContent: 'center', mb: 3 }}>
-            <Chip
-              icon={<SchoolIcon sx={{ fontSize: '16px !important', color: '#3FA8E0 !important' }} />}
-              label="KPEEL Project · Ministry of Education, Kenya"
-              sx={{
-                bgcolor: 'rgba(63,168,224,0.12)',
-                color: 'rgba(255,255,255,0.9)',
-                border: '1px solid rgba(63,168,224,0.35)',
-                fontWeight: 600,
-                fontSize: '0.8rem',
-                px: 1,
-              }}
-            />
-          </Box>
-
-          {/* Headline */}
-          <Typography
-            variant="h1"
-            align="center"
-            sx={{
-              color: 'white',
-              fontSize: { xs: '2.2rem', sm: '3rem', md: '4rem' },
-              fontWeight: 800,
-              lineHeight: 1.15,
-              mb: 2.5,
-              maxWidth: 820,
-              mx: 'auto',
-              letterSpacing: '-0.5px',
-            }}
-          >
-            School Improvement Plan
-            <Box
-              component="span"
-              sx={{
-                display: 'block',
-                color: '#3FA8E0',
-                WebkitTextStroke: { md: '1px rgba(255,255,255,0.3)' },
-              }}
-            >
-              Digital System
-            </Box>
-          </Typography>
-
-          {/* Subtitle */}
-          <Typography
-            variant="h6"
-            align="center"
-            sx={{
-              color: 'rgba(255,255,255,0.72)',
-              maxWidth: 620,
-              mx: 'auto',
-              mb: 5,
-              lineHeight: 1.75,
-              fontWeight: 400,
-              fontSize: { xs: '1rem', md: '1.15rem' },
-            }}
-          >
-            A standardized digital platform for SIP submission, multi-level approval,
-            fund authorization, and real-time monitoring across all public primary schools.
-          </Typography>
-
-          {/* CTA buttons */}
-          <Stack
-            direction={{ xs: 'column', sm: 'row' }}
-            spacing={2}
-            sx={{ justifyContent: 'center', mb: 8 }}
-          >
-            <Button
-              component={Link}
-              href="/login"
-              variant="contained"
-              size="large"
-              endIcon={<ArrowForwardIcon />}
-              sx={{
-                bgcolor: '#3FA8E0',
-                color: 'white',
-                '&:hover': { bgcolor: '#72bfe8' },
-                fontWeight: 700,
-                px: 4,
-                py: 1.6,
-                fontSize: '1rem',
-                boxShadow: '0 4px 20px rgba(63,168,224,0.45)',
-              }}
-            >
-              Login to Dashboard
-            </Button>
-            <Button
-              component={Link}
-              href="/about"
-              variant="outlined"
-              size="large"
-              startIcon={<InfoOutlinedIcon />}
-              sx={{
-                borderColor: 'rgba(255,255,255,0.45)',
-                color: 'white',
-                '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.08)' },
-                fontWeight: 600,
-                px: 4,
-                py: 1.6,
-                fontSize: '1rem',
-              }}
-            >
-              Learn More
-            </Button>
-          </Stack>
-
-          {/* Stats strip */}
+        <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1, height: '100%' }}>
           <Box
             sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: 'repeat(2, 1fr)', md: 'repeat(4, 1fr)' },
-              gap: 2,
-              maxWidth: 680,
-              mx: 'auto',
+              display: 'flex',
+              flexDirection: { xs: 'column', md: 'row' },
+              alignItems: { xs: 'flex-start', md: 'center' },
+              gap: { xs: 6, md: 6 },
+              minHeight: { md: 'calc(100vh - 72px)' },
+              py: { md: 6 },
             }}
           >
-            {stats.map((stat) => (
-              <Box
-                key={stat.label}
+            {/* ── LEFT: text content ── */}
+            <Box
+              sx={{
+                flex: '0 0 auto',
+                width: { xs: '100%', md: '52%' },
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+              }}
+            >
+              {/* Badge */}
+              <Chip
+                icon={<SchoolIcon sx={{ fontSize: '15px !important', color: '#3FA8E0 !important' }} />}
+                label="KPEEL Project · Ministry of Education, Kenya"
                 sx={{
-                  textAlign: 'center',
-                  bgcolor: 'rgba(255,255,255,0.07)',
-                  border: '1px solid rgba(255,255,255,0.12)',
-                  borderRadius: 3,
-                  py: 2,
-                  px: 1,
+                  bgcolor: 'rgba(63,168,224,0.12)',
+                  color: 'rgba(255,255,255,0.88)',
+                  border: '1px solid rgba(63,168,224,0.32)',
+                  fontWeight: 600,
+                  fontSize: '0.78rem',
+                  mb: 3,
+                  px: 0.5,
+                }}
+              />
+
+              {/* Headline */}
+              <Typography
+                variant="h1"
+                sx={{
+                  color: 'white',
+                  fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.6rem' },
+                  fontWeight: 800,
+                  lineHeight: 1.12,
+                  mb: 2.5,
+                  letterSpacing: '-0.5px',
+                  textAlign: 'left',
                 }}
               >
-                <Typography
-                  variant="h4"
-                  sx={{ color: '#3FA8E0', fontWeight: 800, lineHeight: 1.1, mb: 0.5 }}
+                School Improvement
+                <Box component="br" />
+                Plan
+                <Box
+                  component="span"
+                  sx={{
+                    display: 'block',
+                    color: '#3FA8E0',
+                  }}
                 >
-                  {stat.value}
-                </Typography>
-                <Typography variant="caption" sx={{ color: 'rgba(255,255,255,0.6)', display: 'block', lineHeight: 1.3 }}>
-                  {stat.label}
-                </Typography>
+                  Digital System
+                </Box>
+              </Typography>
+
+              {/* Subtitle */}
+              <Typography
+                variant="body1"
+                sx={{
+                  color: 'rgba(255,255,255,0.72)',
+                  mb: 4,
+                  lineHeight: 1.8,
+                  fontWeight: 400,
+                  fontSize: { xs: '1rem', md: '1.1rem' },
+                  textAlign: 'left',
+                  maxWidth: 500,
+                }}
+              >
+                A standardized digital platform for SIP submission, multi-level
+                approval, fund authorization, and real-time monitoring across all
+                public primary schools.
+              </Typography>
+
+              {/* CTA buttons */}
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 5 }}>
+                <Button
+                  component={Link}
+                  href="/login"
+                  variant="contained"
+                  size="large"
+                  endIcon={<ArrowForwardIcon />}
+                  sx={{
+                    bgcolor: '#3FA8E0',
+                    color: 'white',
+                    '&:hover': { bgcolor: '#72bfe8' },
+                    fontWeight: 700,
+                    px: 4,
+                    py: 1.5,
+                    fontSize: '1rem',
+                    boxShadow: '0 4px 20px rgba(63,168,224,0.45)',
+                  }}
+                >
+                  Login to Dashboard
+                </Button>
+                <Button
+                  component={Link}
+                  href="/about"
+                  variant="outlined"
+                  size="large"
+                  startIcon={<InfoOutlinedIcon />}
+                  sx={{
+                    borderColor: 'rgba(255,255,255,0.4)',
+                    color: 'white',
+                    '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.08)' },
+                    fontWeight: 600,
+                    px: 4,
+                    py: 1.5,
+                    fontSize: '1rem',
+                  }}
+                >
+                  Learn More
+                </Button>
+              </Stack>
+
+              {/* Stats strip — left-aligned, matching content width */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(4, 1fr)',
+                  gap: 1.5,
+                  width: '100%',
+                  maxWidth: 480,
+                }}
+              >
+                {stats.map((stat) => (
+                  <Box
+                    key={stat.label}
+                    sx={{
+                      textAlign: 'left',
+                      bgcolor: 'rgba(255,255,255,0.07)',
+                      border: '1px solid rgba(255,255,255,0.11)',
+                      borderRadius: 2,
+                      py: 1.75,
+                      px: 1.5,
+                    }}
+                  >
+                    <Typography
+                      variant="h5"
+                      sx={{ color: '#3FA8E0', fontWeight: 800, lineHeight: 1, mb: 0.5 }}
+                    >
+                      {stat.value}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: 'rgba(255,255,255,0.55)', display: 'block', lineHeight: 1.3, fontSize: '0.68rem' }}
+                    >
+                      {stat.label}
+                    </Typography>
+                  </Box>
+                ))}
               </Box>
-            ))}
+            </Box>
+
+            {/* ── RIGHT: image ── */}
+            <Box
+              sx={{
+                flex: 1,
+                display: { xs: 'none', md: 'flex' },
+                alignItems: 'flex-end',
+                justifyContent: 'flex-end',
+                alignSelf: 'stretch',
+                position: 'relative',
+              }}
+            >
+              <Box
+                sx={{
+                  position: 'relative',
+                  width: '100%',
+                  height: '100%',
+                  minHeight: 480,
+                  borderRadius: '24px 24px 0 0',
+                  overflow: 'hidden',
+                  boxShadow: '-12px 0 48px rgba(0,0,0,0.35)',
+                }}
+              >
+                <Image
+                  src="https://assets.kiloapps.io/user_43c07d10-0805-4ae4-843b-35c13e5f5d08/ef1f5642-3991-4512-a7e0-ed6d030a5f54/6045024e-7ade-4113-8de7-50b3b14fb83a.png"
+                  alt="Kenyan school students using a tablet in the classroom"
+                  fill
+                  style={{ objectFit: 'cover', objectPosition: 'center top' }}
+                  priority
+                />
+                {/* Gradient fade on left edge so it blends into the background */}
+                <Box
+                  sx={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'linear-gradient(to right, #1a5f8a 0%, transparent 30%)',
+                    pointerEvents: 'none',
+                  }}
+                />
+              </Box>
+            </Box>
           </Box>
         </Container>
       </Box>
