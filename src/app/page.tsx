@@ -86,8 +86,9 @@ export default function HomePage() {
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'flex-start',
-              maxWidth: { xs: '100%', md: 660 },
+              alignItems: 'center',
+              maxWidth: 760,
+              mx: 'auto',
               py: { xs: 4, md: 10 },
             }}
           >
@@ -117,7 +118,7 @@ export default function HomePage() {
                 lineHeight: 1.1,
                 mb: 2.5,
                 letterSpacing: '-0.5px',
-                textAlign: 'left',
+                textAlign: 'center',
                 textShadow: '0 2px 16px rgba(0,0,0,0.4)',
               }}
             >
@@ -143,8 +144,8 @@ export default function HomePage() {
                 lineHeight: 1.8,
                 fontWeight: 400,
                 fontSize: { xs: '1rem', md: '1.1rem' },
-                textAlign: 'left',
-                maxWidth: 540,
+                textAlign: 'center',
+                maxWidth: 580,
                 textShadow: '0 1px 8px rgba(0,0,0,0.3)',
               }}
             >
@@ -153,7 +154,7 @@ export default function HomePage() {
             </Typography>
 
             {/* CTA buttons */}
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 6 }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 6, justifyContent: 'center' }}>
               <Button
                 component={Link}
                 href="/login"
@@ -209,8 +210,8 @@ export default function HomePage() {
                 <Box
                   key={stat.label}
                   sx={{
-                    textAlign: 'left',
-                    bgcolor: 'rgba(13,42,63,0.55)',
+                  textAlign: 'center',
+                  bgcolor: 'rgba(13,42,63,0.55)',
                     border: '1px solid rgba(63,168,224,0.22)',
                     borderRadius: 2,
                     py: 1.75,
