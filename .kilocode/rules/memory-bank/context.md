@@ -1,87 +1,74 @@
-# Active Context: Next.js Starter Template
+# Active Context: School Improvement Plan (SIP) Digital System
 
 ## Current State
 
-**Template Status**: ✅ Ready for development
+**Project Status**: ✅ Core pages and dashboards built
 
-The template is a clean Next.js 16 starter with TypeScript and Tailwind CSS 4. It's ready for AI-assisted expansion to build any type of application.
+A full-featured School Improvement Plan digital workflow application built with Next.js 16, TypeScript, and Material UI v9. The system is role-based and models the Kenya Ministry of Education SIP approval and fund disbursement workflow.
 
 ## Recently Completed
 
-- [x] Base Next.js 16 setup with App Router
-- [x] TypeScript configuration with strict mode
-- [x] Tailwind CSS 4 integration
-- [x] ESLint configuration
-- [x] Memory bank documentation
-- [x] Recipe system for common features
+- [x] Installed Material UI v9 + Emotion dependencies
+- [x] Created MUI theme with Ministry of Education color palette (primary: #1a3a5c, secondary: #c8a84b)
+- [x] Built professional landing page with hero, features, workflow, roles, stats, CTA, and footer sections
+- [x] Built About page with detailed roles, responsibilities, workflow steps, and system controls
+- [x] Built Login page with role-based login, demo credentials, and auto-fill functionality
+- [x] Built School (HoI) dashboard with SIP history, activity progress, notifications, and quick actions
+- [x] Built SCDE dashboard with review queue, tabs, approval/rejection dialog, and compliance stats
+- [x] Built CDE dashboard with validation queue, sub-county breakdown, and county-level analytics
+- [x] Built HQ/PCU dashboard with fund authorization queue, national overview, and disbursement tracking
+- [x] Built System Admin dashboard with user management, audit logs, system health, and settings
+- [x] Created shared DashboardLayout with collapsible sidebar, mobile drawer, top AppBar, and notifications
+- [x] Created reusable StatCard component with trend indicators
+- [x] Created shared Header component with responsive mobile drawer
+- [x] All pages pass TypeScript typecheck and ESLint with no errors
 
 ## Current Structure
 
 | File/Directory | Purpose | Status |
 |----------------|---------|--------|
-| `src/app/page.tsx` | Home page | ✅ Ready |
-| `src/app/layout.tsx` | Root layout | ✅ Ready |
-| `src/app/globals.css` | Global styles | ✅ Ready |
-| `.kilocode/` | AI context & recipes | ✅ Ready |
+| `src/app/page.tsx` | Landing page | ✅ Complete |
+| `src/app/about/page.tsx` | About page | ✅ Complete |
+| `src/app/login/page.tsx` | Login with role selector | ✅ Complete |
+| `src/app/dashboard/school/page.tsx` | School HoI dashboard | ✅ Complete |
+| `src/app/dashboard/scde/page.tsx` | SCDE dashboard | ✅ Complete |
+| `src/app/dashboard/cde/page.tsx` | CDE dashboard | ✅ Complete |
+| `src/app/dashboard/hq/page.tsx` | PCU/HQ dashboard | ✅ Complete |
+| `src/app/dashboard/admin/page.tsx` | System Admin dashboard | ✅ Complete |
+| `src/components/Header.tsx` | Public site header | ✅ Complete |
+| `src/components/DashboardLayout.tsx` | Shared dashboard layout | ✅ Complete |
+| `src/components/StatCard.tsx` | Reusable stat card | ✅ Complete |
+| `src/components/ThemeRegistry.tsx` | MUI theme provider | ✅ Complete |
+| `src/lib/theme.ts` | MUI theme config | ✅ Complete |
 
-## Current Focus
+## Demo Credentials
 
-The template is ready. Next steps depend on user requirements:
+| Role | Email | Password | Dashboard Route |
+|------|-------|----------|-----------------|
+| School (HoI) | school@demo.ke | school123 | /dashboard/school |
+| SCDE | scde@demo.ke | scde123 | /dashboard/scde |
+| CDE | cde@demo.ke | cde123 | /dashboard/cde |
+| HQ/PCU | hq@demo.ke | hq123 | /dashboard/hq |
+| Admin | admin@demo.ke | admin123 | /dashboard/admin |
 
-1. What type of application to build
-2. What features are needed
-3. Design/branding preferences
+## Tech Stack
 
-## Quick Start Guide
+- **Framework**: Next.js 16 with App Router
+- **Language**: TypeScript (strict mode)
+- **UI Library**: Material UI v9 + Emotion
+- **Package Manager**: Bun
 
-### To add a new page:
+## Pending / Next Steps
 
-Create a file at `src/app/[route]/page.tsx`:
-```tsx
-export default function NewPage() {
-  return <div>New page content</div>;
-}
-```
-
-### To add components:
-
-Create `src/components/` directory and add components:
-```tsx
-// src/components/ui/Button.tsx
-export function Button({ children }: { children: React.ReactNode }) {
-  return <button className="px-4 py-2 bg-blue-600 text-white rounded">{children}</button>;
-}
-```
-
-### To add a database:
-
-Follow `.kilocode/recipes/add-database.md`
-
-### To add API routes:
-
-Create `src/app/api/[route]/route.ts`:
-```tsx
-import { NextResponse } from "next/server";
-
-export async function GET() {
-  return NextResponse.json({ message: "Hello" });
-}
-```
-
-## Available Recipes
-
-| Recipe | File | Use Case |
-|--------|------|----------|
-| Add Database | `.kilocode/recipes/add-database.md` | Data persistence with Drizzle + SQLite |
-
-## Pending Improvements
-
-- [ ] Add more recipes (auth, email, etc.)
-- [ ] Add example components
-- [ ] Add testing setup recipe
+- [ ] Add SIP submission form with multi-step wizard
+- [ ] Add document upload functionality
+- [ ] Add real-time notification system
+- [ ] Add charts/analytics with recharts or Chart.js
+- [ ] Implement actual authentication (NextAuth.js or similar)
+- [ ] Add database integration (Drizzle + SQLite)
 
 ## Session History
 
 | Date | Changes |
 |------|---------|
-| Initial | Template created with base setup |
+| 2026-04-13 | Full application built: landing page, about, login, 5 role-based dashboards |
