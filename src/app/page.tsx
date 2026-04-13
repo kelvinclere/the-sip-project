@@ -55,26 +55,26 @@ export default function HomePage() {
           priority
         />
 
-        {/* Colour gradient overlay — brand colours at ~75% opacity so image shows through */}
+        {/* Colour gradient overlay — lighter so the image shows clearly */}
         <Box
           sx={{
             position: 'absolute',
             inset: 0,
             background:
-              'linear-gradient(105deg, rgba(13,42,63,0.92) 0%, rgba(26,95,138,0.82) 45%, rgba(63,168,224,0.60) 100%)',
+              'linear-gradient(105deg, rgba(13,42,63,0.72) 0%, rgba(26,95,138,0.55) 50%, rgba(63,168,224,0.30) 100%)',
             zIndex: 1,
           }}
         />
 
-        {/* Extra bottom darkening for contrast near stats */}
+        {/* Gentle bottom fade for stat card legibility */}
         <Box
           sx={{
             position: 'absolute',
             bottom: 0,
             left: 0,
             right: 0,
-            height: '35%',
-            background: 'linear-gradient(to top, rgba(13,42,63,0.65) 0%, transparent 100%)',
+            height: '30%',
+            background: 'linear-gradient(to top, rgba(13,42,63,0.45) 0%, transparent 100%)',
             zIndex: 2,
             pointerEvents: 'none',
           }}
@@ -86,9 +86,8 @@ export default function HomePage() {
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              alignItems: 'center',
-              maxWidth: 760,
-              mx: 'auto',
+              alignItems: 'flex-start',
+              maxWidth: 640,
               py: { xs: 4, md: 10 },
             }}
           >
@@ -118,7 +117,7 @@ export default function HomePage() {
                 lineHeight: 1.1,
                 mb: 2.5,
                 letterSpacing: '-0.5px',
-                textAlign: 'center',
+                textAlign: 'left',
                 textShadow: '0 2px 16px rgba(0,0,0,0.4)',
               }}
             >
@@ -144,8 +143,8 @@ export default function HomePage() {
                 lineHeight: 1.8,
                 fontWeight: 400,
                 fontSize: { xs: '1rem', md: '1.1rem' },
-                textAlign: 'center',
-                maxWidth: 580,
+                textAlign: 'left',
+                maxWidth: 540,
                 textShadow: '0 1px 8px rgba(0,0,0,0.3)',
               }}
             >
@@ -154,7 +153,7 @@ export default function HomePage() {
             </Typography>
 
             {/* CTA buttons */}
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 6, justifyContent: 'center' }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} sx={{ mb: 6 }}>
               <Button
                 component={Link}
                 href="/login"
@@ -210,8 +209,8 @@ export default function HomePage() {
                 <Box
                   key={stat.label}
                   sx={{
-                  textAlign: 'center',
-                  bgcolor: 'rgba(13,42,63,0.55)',
+                  textAlign: 'left',
+                  bgcolor: 'rgba(13,42,63,0.50)',
                     border: '1px solid rgba(63,168,224,0.22)',
                     borderRadius: 2,
                     py: 1.75,
